@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0E7C7B">
-<meta name="description" content="Hamsafar: a simple, ad-free place to share photos, short reels, stories and chats with friends.">
+<meta name="theme-color" content="#1A2A5A">
+<meta name="description" content="Ummah: a simple, ad-free place to share photos, short reels, stories and chats with friends.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Hamsafar</title>
+<title>Ummah</title>
 <style>
-:root{--bg:#F5F8F7;--card:#FFFFFF;--ink:#13302F;--mut:#5B7371;--line:#D8E5E3;--brand:#0E7C7B;--brand-ink:#FFFFFF;--accent:#F26B5B;--chip:#E5F2F1;--bad:#B42318;--nav:#FFFFFF}
-body.dark{--bg:#0D1918;--card:#152624;--ink:#E6F1EF;--mut:#9AB4B0;--line:#23403D;--brand:#2BA9A7;--brand-ink:#06201F;--accent:#F7866F;--chip:#1C3432;--bad:#FF8A80;--nav:#112120}
+:root{--bg:#F5F5F5;--card:#FFFFFF;--ink:#15203F;--mut:#5C6580;--line:#DCDFE8;--brand:#1A2A5A;--brand-ink:#FFFFFF;--accent:#B8922E;--chip:#E8EBF3;--bad:#B42318;--nav:#FFFFFF}
+body.dark{--bg:#0B1229;--card:#141F40;--ink:#E8ECF7;--mut:#9DA8C7;--line:#26335C;--brand:#8FA7E6;--brand-ink:#0B1229;--accent:#E2C06B;--chip:#1B2850;--bad:#FF8A80;--nav:#111B37}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
@@ -54,7 +54,7 @@ label{display:block;font-size:14px;color:var(--mut)}
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--nav);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .bottom button{flex:1;background:none;border:0;padding:12px 2px;font-size:13px;color:var(--mut)}
 .bottom button.on{color:var(--brand);font-weight:700}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#13302F;color:#fff;padding:10px 14px;border-radius:10px;z-index:20;max-width:90%;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2);display:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#1A2A5A;color:#fff;padding:10px 14px;border-radius:10px;z-index:20;max-width:90%;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2);display:none}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15;display:flex;align-items:flex-end;justify-content:center}
 .sheet .box{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 .sheet .box .inp{font-size:13px}
@@ -72,11 +72,12 @@ video{width:100%;border-radius:12px;background:#000;max-height:70vh}
 .qr{width:180px;height:180px;display:block;margin:6px auto;background:#fff;border-radius:8px}
 .lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .center{text-align:center}
+.logo-img{display:block;border-radius:50%;flex:none;object-fit:cover}
 .soon li{margin:6px 0}
 </style>
 </head>
 <body>
-<div id="app"><div class="wrap"><p class="mut">Loading Hamsafar...</p></div></div>
+<div id="app"><div class="wrap"><p class="mut">Loading Ummah...</p></div></div>
 <div id="root-sheet"></div>
 <div id="toast" class="toast" role="status"></div>
 <script>
@@ -1353,15 +1354,15 @@ import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,query,where} fro
 const FIREBASE_CONFIG={apiKey:"AIzaSyANt9EXge1rxoFt7kL9y6kk3RYoqMEFEpY",authDomain:"noor-87fbd.firebaseapp.com",projectId:"noor-87fbd",storageBucket:"noor-87fbd.firebasestorage.app",messagingSenderId:"909551174228",appId:"1:909551174228:web:962eea774418f771a8e3c1",measurementId:"G-8DXHWF53NQ"};
 const APP_NAME='hamsafar';
 const MAIL='hamsafar.app';
-const SITE='https://loneadnan623-cell.github.io/hamsafar/';
+const SITE='https://loneadnan623-cell.github.io/ummah/';
 const DAY=86400000;
 const MAX_DOC=900000;
 const KEY='hamsafar-prefs-v1';
 const SHARED={users:'map',posts:'list',stories:'list',reels:'list',groups:'list',chats:'list',notifs:'list'};
 const SCOPED={chats:1,notifs:1};
 const colName=k=>'hs_'+k;
-const LOGO='<svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="24" cy="32" r="18" fill="#0E7C7B"/><circle cx="40" cy="32" r="18" fill="#F26B5B" fill-opacity=".9"/></svg>';
-const LOGO_BIG='<svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" style="display:block;margin:0 auto"><circle cx="24" cy="32" r="18" fill="#0E7C7B"/><circle cx="40" cy="32" r="18" fill="#F26B5B" fill-opacity=".9"/></svg>';
+const LOGO='<img class="logo-img" src="icons/mark.png" width="28" height="28" alt="" aria-hidden="true">';
+const LOGO_BIG='<img class="logo-img" src="icons/mark.png" width="72" height="72" alt="Ummah logo" style="margin:0 auto">';
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -1384,9 +1385,9 @@ function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.
 
 function cloudMsg(e){
   const c=String((e&&e.code)||'');
-  if(/network|unavailable|offline|failed-precondition|timeout/.test(c)) return 'Hamsafar cannot reach the server right now. Check your internet connection and try again.';
-  if(/configuration|api-key|app-deleted|project|invalid-api/.test(c)) return 'Hamsafar is not fully set up on the server yet.';
-  if(c==='permission-denied') return 'Hamsafar is not allowed to load your data yet. Please log out and log in again.';
+  if(/network|unavailable|offline|failed-precondition|timeout/.test(c)) return 'Ummah cannot reach the server right now. Check your internet connection and try again.';
+  if(/configuration|api-key|app-deleted|project|invalid-api/.test(c)) return 'Ummah is not fully set up on the server yet.';
+  if(c==='permission-denied') return 'Ummah is not allowed to load your data yet. Please log out and log in again.';
   return 'Something went wrong. Please try again in a moment.';
 }
 function authMsg(e){
@@ -1463,7 +1464,7 @@ function initCloud(){
       FB.checked=true;
       if(user&&user.email&&user.email.endsWith('@'+MAIL)){ FB.mail=user.email; FB.user=user.email.split('@')[0]; startListeners(); }
       else{
-        if(user){ UI.err='This account is not a Hamsafar account.'; signOut(FB.auth).catch(()=>{}); }
+        if(user){ UI.err='This account is not an Ummah account.'; signOut(FB.auth).catch(()=>{}); }
         stopListeners(); FB.user=null; FB.mail=''; resetShared();
       }
       if(!UI.lockInit){ UI.lockInit=true; UI.lock=!!(FB.user&&PREF.pin); }
@@ -1523,11 +1524,11 @@ function qrSVG(text){
 }
 
 /* ---------- views ---------- */
-function splashView(){ return '<div class="wrap" style="margin-top:40px"><p class="mut center">Loading Hamsafar...</p></div>'; }
+function splashView(){ return '<div class="wrap" style="margin-top:40px"><p class="mut center">Loading Ummah...</p></div>'; }
 function authView(){
   const su=UI.auth==='signup';
   return `<div class="wrap" style="max-width:420px;margin-top:36px">
-   <div class="center">${LOGO_BIG}<h1>Hamsafar</h1><p class="mut">A simple, ad-free place for friends.</p></div>
+   <div class="center">${LOGO_BIG}<h1>Ummah</h1><p class="mut">A simple, ad-free place for friends.</p></div>
    <div class="card">
     <div class="row" style="margin-bottom:8px">
      <button class="btn sm ${su?'ghost':''}" data-a="authmode" data-m="login">Log in</button>
@@ -1547,13 +1548,13 @@ function authView(){
 function lockView(){
   return `<div class="lock"><div class="card center" style="width:100%;max-width:320px">${LOGO_BIG}<h2>Enter your PIN</h2>
    <form data-s="unlock"><input class="inp center" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" required style="font-size:22px;letter-spacing:6px">
-   <button class="btn" type="submit" style="width:100%">Open Hamsafar</button></form>
+   <button class="btn" type="submit" style="width:100%">Open Ummah</button></form>
    ${UI.err?`<p class="err">${esc(UI.err)}</p>`:''}
    <p><button class="btn ghost sm" data-a="pinforgot">Forgot PIN? Log out</button></p></div></div>`;
 }
 function loadingView(){
   const bad=FB.lerr;
-  return `<div class="wrap" style="max-width:420px;margin-top:40px;text-align:center">${LOGO_BIG}<p style="margin-top:16px">${bad?esc(bad):'Loading your Hamsafar...'}</p>${bad?'<div class="row" style="justify-content:center"><button class="btn" data-a="reload">Try again</button></div>':''}</div>`;
+  return `<div class="wrap" style="max-width:420px;margin-top:40px;text-align:center">${LOGO_BIG}<p style="margin-top:16px">${bad?esc(bad):'Loading your Ummah...'}</p>${bad?'<div class="row" style="justify-content:center"><button class="btn" data-a="reload">Try again</button></div>':''}</div>`;
 }
 function setupView(){
   return `<div class="wrap" style="margin-top:24px"><div class="card"><h2>Set up your profile</h2><p class="mut">Choose the name other members will see.</p>
@@ -1576,7 +1577,7 @@ function postCard(p){
    ${p.cap?`<div class="bd">${esc(p.cap)}</div>`:''}
    <div class="acts">
     <button class="btn ghost sm" data-a="like" data-k="${k}" data-id="${esc(p.id)}">${liked?'Unlike':'Like'} (${(p.likes||[]).length})</button>
-    <button class="btn ghost sm" data-a="share" data-url="${esc(SITE+'#p/'+p.id)}" data-text="Look at this photo on Hamsafar">Share</button>
+    <button class="btn ghost sm" data-a="share" data-url="${esc(SITE+'#p/'+p.id)}" data-text="Look at this photo on Ummah">Share</button>
    </div>
    ${cm.slice(-30).map(c=>`<div class="cm"><b>${esc(nameOf(c.by))}</b> ${esc(c.t)}</div>`).join('')}
    <form data-s="comment" data-k="${k}" data-id="${esc(p.id)}">
@@ -1596,7 +1597,7 @@ function reelCard(r){
    ${r.cap?`<div class="bd">${esc(r.cap)}</div>`:''}
    <div class="acts">
     <button class="btn ghost sm" data-a="like" data-k="${k}" data-id="${esc(r.id)}">${liked?'Unlike':'Like'} (${(r.likes||[]).length})</button>
-    <button class="btn ghost sm" data-a="share" data-url="${esc(SITE+'#p/'+r.id)}" data-text="Watch this reel on Hamsafar">Share</button>
+    <button class="btn ghost sm" data-a="share" data-url="${esc(SITE+'#p/'+r.id)}" data-text="Watch this reel on Ummah">Share</button>
    </div>
    ${cm.slice(-30).map(c=>`<div class="cm"><b>${esc(nameOf(c.by))}</b> ${esc(c.t)}</div>`).join('')}
    <form data-s="comment" data-k="${k}" data-id="${esc(r.id)}" style="display:flex;gap:6px;padding:8px 14px 12px">
@@ -1625,7 +1626,7 @@ function reelsView(){
 function composeView(){
   const c=UI.compose;
   if(c.k==='group'){
-    return `<div class="wrap"><div class="card"><h2>New group</h2><p class="mut">Groups are public: any signed-in Hamsafar member can see a group and its messages.</p>
+    return `<div class="wrap"><div class="card"><h2>New group</h2><p class="mut">Groups are public: any signed-in Ummah member can see a group and its messages.</p>
      <form data-s="group"><label>Group name</label><input class="inp" name="name" maxlength="40" required>
      <label>About (optional)</label><input class="inp" name="about" maxlength="200">
      <button class="btn" type="submit" style="width:100%">Create group</button></form></div>
@@ -1652,7 +1653,7 @@ function newView(){
    <button class="btn ghost" data-a="compose" data-k="reel">Short reel</button>
    <button class="btn ghost" data-a="compose" data-k="group">New group</button>
   </div></div>
-  <p class="mut">Posts, stories and reels are public to Hamsafar members. Chats are private between the people in them.</p></div>`;
+  <p class="mut">Posts, stories and reels are public to Ummah members. Chats are private between the people in them.</p></div>`;
 }
 function chatsView(){
   const chats=DB.chats;
@@ -1676,7 +1677,7 @@ function meView(){
    <div class="card center">${avatar(me(),'big')}<h2 style="margin:8px 0 0">${esc(p.name||me())}</h2><div class="mut">@${esc(me())}</div>
     ${p.loc?`<div class="mut">${esc(p.loc)}</div>`:''}${p.bio?`<p>${esc(p.bio)}</p>`:''}
     <div class="row" style="justify-content:center"><button class="btn sm" data-a="sub" data-to="edit">Edit profile</button>
-    <button class="btn ghost sm" data-a="share" data-url="${esc(link)}" data-text="Connect with me on Hamsafar">Share profile</button></div></div>
+    <button class="btn ghost sm" data-a="share" data-url="${esc(link)}" data-text="Connect with me on Ummah">Share profile</button></div></div>
    <div class="card center"><h3>My QR code</h3><p class="mut">Others can scan it to open your profile.</p>${qrSVG(link)}</div>
    <div class="card row" style="justify-content:space-between"><span>Find someone</span><button class="btn ghost sm" data-a="sub" data-to="scan">Scan or type</button></div>
    <div class="card"><h3>Settings</h3>
@@ -1703,7 +1704,7 @@ function userSub(u){
     ${!p?'<p class="mut">This person has not set up a profile yet.</p>':''}
     <div class="row" style="justify-content:center">
      ${mine?'<button class="btn sm" data-a="sub" data-to="edit">Edit profile</button>':`<button class="btn sm" data-a="openchat" data-u="${esc(u)}">Message</button>`}
-     <button class="btn ghost sm" data-a="share" data-url="${esc(link)}" data-text="Say hi to @${esc(u)} on Hamsafar">Share profile</button>
+     <button class="btn ghost sm" data-a="share" data-url="${esc(link)}" data-text="Say hi to @${esc(u)} on Ummah">Share profile</button>
     </div></div>
    <h3>Photos</h3>
    <div class="grid">${posts.map(p=>`<img src="${p.img}" alt="" loading="lazy" data-a="sub" data-to="post:${esc(p.id)}">`).join('')||''}</div>
@@ -1765,14 +1766,14 @@ function editSub(){
 function scanSub(){
   return `<div class="wrap"><div class="card"><h3>Scan a QR code</h3>
    <video id="cam" playsinline muted style="width:100%;max-height:300px;background:#000;border-radius:12px"></video>
-   <p id="scanmsg" class="mut">Point the camera at a Hamsafar QR code.</p></div>
+   <p id="scanmsg" class="mut">Point the camera at an Ummah QR code.</p></div>
    <div class="card"><h3>Or type a username</h3><form data-s="find" class="row" style="flex-wrap:nowrap">
    <input class="inp" style="flex:1;margin:0" name="un" autocapitalize="off" maxlength="20" placeholder="username" required>
    <button class="btn sm" type="submit">Open</button></form></div></div>`;
 }
 function pinSub(){
   return `<div class="wrap"><div class="card"><h3>${PREF.pin?'Change PIN':'Set a PIN'}</h3>
-   <p class="mut">A PIN locks Hamsafar on this phone. Only a fingerprint of the PIN is kept, on this phone only.</p>
+   <p class="mut">A PIN locks Ummah on this phone. Only a fingerprint of the PIN is kept, on this phone only.</p>
    <form data-s="pinset"><input class="inp" name="pin" type="password" inputmode="numeric" maxlength="6" placeholder="4 to 6 digits" required>
    <button class="btn" type="submit" style="width:100%">Save PIN</button></form>
    ${PREF.pin?'<p><button class="btn bad" data-a="pinoff" style="width:100%">Remove PIN</button></p>':''}</div></div>`;
@@ -1786,7 +1787,7 @@ function pwdSub(){
 function notFound(msg){ return `<div class="wrap"><div class="card center"><p>${esc(msg)}</p><button class="btn ghost sm" data-a="back">Back</button></div></div>`; }
 function subTitle(sub){
   const k=sub.split(':')[0];
-  return {user:'Profile',chat:'Chat',group:'Group',post:'Post',story:'Story',edit:'Edit profile',scan:'Find someone',activity:'Activity',pin:'PIN lock',pwd:'Change password'}[k]||'Hamsafar';
+  return {user:'Profile',chat:'Chat',group:'Group',post:'Post',story:'Story',edit:'Edit profile',scan:'Find someone',activity:'Activity',pin:'PIN lock',pwd:'Change password'}[k]||'Ummah';
 }
 function subView(sub){
   const i=sub.indexOf(':'); const kind=i<0?sub:sub.slice(0,i); const arg=i<0?'':sub.slice(i+1);
@@ -1834,7 +1835,7 @@ function shell(){
   if(!DB.users[me()]) return setupView();
   const head=UI.sub
     ? `<header class="top"><button class="btn ghost sm" data-a="back">Back</button><div class="brand" style="font-size:16px">${esc(subTitle(UI.sub))}</div></header>`
-    : `<header class="top"><div class="brand">${LOGO}<span>Hamsafar</span></div><div style="flex:1"></div><button class="btn ghost sm" data-a="sub" data-to="activity">Activity</button></header>`;
+    : `<header class="top"><div class="brand">${LOGO}<span>Ummah</span></div><div style="flex:1"></div><button class="btn ghost sm" data-a="sub" data-to="activity">Activity</button></header>`;
   const body=UI.sub?subView(UI.sub):tabView();
   return head+`<main>${FB.lerr?`<div class="wrap"><p class="err">${esc(FB.lerr)}</p></div>`:''}${body}</main>${nav()}`;
 }
@@ -1994,9 +1995,9 @@ function act(a,el){
     case 'authmode': UI.auth=d.m; UI.err=''; break;
     case 'like': return toggleLike(d.k,d.id);
     case 'del': return delItem(d.k,d.id);
-    case 'share': UI.share={url:d.url,text:d.text||'Look at this on Hamsafar'}; break;
+    case 'share': UI.share={url:d.url,text:d.text||'Look at this on Ummah'}; break;
     case 'closeshare': UI.share=null; break;
-    case 'nativeshare': if(navigator.share&&UI.share) navigator.share({title:'Hamsafar',text:UI.share.text,url:UI.share.url}).catch(()=>{}); return;
+    case 'nativeshare': if(navigator.share&&UI.share) navigator.share({title:'Ummah',text:UI.share.text,url:UI.share.url}).catch(()=>{}); return;
     case 'copy': return copyLink();
     case 'theme': PREF.theme=PREF.theme==='dark'?'light':'dark'; savePref(); break;
     case 'lock': if(!PREF.pin) return toast('Set a PIN first.'); UI.lock=true; UI.err=''; break;
