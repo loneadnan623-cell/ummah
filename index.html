@@ -10,62 +10,119 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Ummah</title>
 <style>
-:root{--bg:#F5F5F5;--card:#FFFFFF;--ink:#15203F;--mut:#5C6580;--line:#DCDFE8;--brand:#1A2A5A;--brand-ink:#FFFFFF;--accent:#B8922E;--chip:#E8EBF3;--bad:#B42318;--nav:#FFFFFF}
-body.dark{--bg:#0B1229;--card:#141F40;--ink:#E8ECF7;--mut:#9DA8C7;--line:#26335C;--brand:#8FA7E6;--brand-ink:#0B1229;--accent:#E2C06B;--chip:#1B2850;--bad:#FF8A80;--nav:#111B37}
+:root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#262626;--mut:#737373;--line:#DBDBDB;--brand:#1A2A5A;--brand-ink:#FFFFFF;--accent:#B8922E;--chip:#EFEFEF;--bad:#B42318;--heart:#ED4956;--nav:#FFFFFF;--field:#FAFAFA;--soft:#F0F0F0}
+body.dark{--bg:#000000;--card:#000000;--ink:#F5F5F5;--mut:#A8A8A8;--line:#262626;--brand:#8FA7E6;--brand-ink:#0B1229;--accent:#E2C06B;--chip:#262626;--bad:#FF8A80;--heart:#FF5A5F;--nav:#000000;--field:#121212;--soft:#1A1A1A}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
-#app{min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;letter-spacing:.2px}
+#app{min-height:100vh;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;height:54px;padding:0 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.top .grow{flex:1}
+.top .ttl{flex:1;text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .ib-sp{width:38px;flex:none}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;letter-spacing:.2px}
+.ib{background:none;border:0;padding:6px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;border-radius:8px;flex:none}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.ico.f{fill:currentColor}
 .wrap{max-width:560px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
-h1{font-size:26px;margin:8px 0 2px}
-h2{font-size:18px;margin:6px 0 10px}
-h3{font-size:16px;margin:4px 0 8px}
-.mut{color:var(--mut);font-size:14px}
-.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:10px 14px;font-weight:600;text-decoration:none;font-size:15px}
+.flush{padding:0;max-width:560px;margin:0 auto}
+.flush>.card:not(.post){margin:14px}
+.pad{padding-left:14px;padding-right:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px}
+h1{font-size:26px;margin:8px 0 2px;font-weight:700}
+h2{font-size:17px;margin:6px 0 10px;font-weight:700}
+h3{font-size:15px;margin:4px 0 8px;font-weight:700}
+.mut{color:var(--mut);font-size:13px}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:9px 14px;font-weight:600;text-decoration:none;font-size:14px;line-height:1.3}
 a.btn{display:block;text-align:center}
-.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
-.btn.bad{background:transparent;color:var(--bad);border:1px solid var(--line)}
-.btn.sm{padding:6px 10px;font-size:14px}
+.btn.ghost{background:var(--soft);color:var(--ink);border:0}
+.btn.bad{background:var(--soft);color:var(--bad);border:0}
+.btn.sm{padding:6px 12px;font-size:13px}
 .btn[disabled]{opacity:.5}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.inp{display:block;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:4px 0 10px}
-label{display:block;font-size:14px;color:var(--mut)}
-.av{width:40px;height:40px;border-radius:50%;background:var(--chip);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none;overflow:hidden}
-.av.big{width:84px;height:84px;font-size:30px;margin:0 auto 6px}
+.inp{display:block;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);margin:4px 0 10px;font-size:15px}
+label{display:block;font-size:13px;color:var(--mut)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--chip);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;overflow:hidden}
+.av.big{width:86px;height:86px;font-size:32px;margin:0}
 .av img{width:100%;height:100%;object-fit:cover}
-.post{padding:0;overflow:hidden}
-.post .hd{display:flex;align-items:center;gap:10px;padding:12px 14px}
-.post>img{display:block;width:100%;background:var(--chip)}
-.post .bd{padding:10px 14px 0}
-.acts{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px}
-.cm{border-top:1px solid var(--line);padding:8px 14px;font-size:15px;word-wrap:break-word}
-.post form{display:flex;gap:6px;padding:8px 14px 12px}
-.post form .inp{margin:0}
-.linkish{background:none;border:0;padding:0;font-weight:700;text-align:left}
-.stories{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px}
-.story{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;min-width:70px;background:none;border:0;padding:0}
-.story .ring{width:64px;height:64px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--brand),var(--accent));display:block}
-.story .ring .av{width:100%;height:100%}
-.bottom{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--nav);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.bottom button{flex:1;background:none;border:0;padding:12px 2px;font-size:13px;color:var(--mut)}
-.bottom button.on{color:var(--brand);font-weight:700}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#1A2A5A;color:#fff;padding:10px 14px;border-radius:10px;z-index:20;max-width:90%;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2);display:none}
+.post{padding:0;overflow:hidden;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;background:var(--card)}
+.post .hd{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.post .hd .av{width:32px;height:32px}
+.post .hd .btn.bad{background:none;padding:4px 2px;font-size:13px;color:var(--bad)}
+.post>img,.post>video{display:block;width:100%;background:var(--chip);max-height:none}
+.post video{border-radius:0;max-height:70vh;object-fit:contain}
+.post .acts{display:flex;align-items:center;gap:12px;padding:8px 10px 0}
+.post .likes{font-weight:600;font-size:14px;padding:6px 12px 0}
+.post .bd{padding:4px 12px 0;font-size:14px;word-wrap:break-word}
+.post .bd b{font-weight:600}
+.post .ib.liked{color:var(--heart)}
+.cm{padding:3px 12px;font-size:14px;word-wrap:break-word}
+.cm b{font-weight:600}
+.cform{display:flex;align-items:center;gap:8px;padding:6px 12px 12px;border-top:1px solid var(--line);margin-top:6px}
+.cform .inp{margin:0;border:0;background:none;padding:6px 0;flex:1;font-size:14px}
+.cform .btn{background:none;color:var(--brand);padding:6px 2px;font-weight:600}
+.cform .btn[disabled]{opacity:.5}
+.linkish{background:none;border:0;padding:0;font-weight:600;text-align:left;font-size:14px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:12px 14px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;min-width:72px;max-width:76px;background:none;border:0;padding:0;color:var(--ink)}
+.story .nm{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.story .ring{position:relative;width:68px;height:68px;border-radius:50%;padding:2.5px;background:linear-gradient(45deg,#B8922E,#E2C06B 40%,#1A2A5A 100%);display:block;flex:none}
+.story .ring .av{width:100%;height:100%;border:2.5px solid var(--card);font-size:20px}
+.story .ring.add{background:none;padding:0}
+.story .ring.add .av{border:0}
+.story .plusb{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--brand-ink);border:2px solid var(--card);display:flex;align-items:center;justify-content:center}
+.story .plusb .ico{width:14px;height:14px;stroke-width:2.4}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:560px;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-around;height:calc(50px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--nav);border-top:1px solid var(--line)}
+.bottom button{flex:1;height:50px;background:none;border:0;display:flex;align-items:center;justify-content:center;color:var(--ink);padding:0}
+.bottom .ico{width:26px;height:26px}
+.bottom .on .ico{stroke-width:2.1}
+.bottom .nav-av{width:26px;height:26px;border:1.5px solid transparent;font-size:11px}
+.bottom .on .nav-av{border-color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));background:#262626;color:#fff;padding:10px 14px;border-radius:10px;z-index:20;max-width:90%;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2);display:none}
+body.dark .toast{background:#F5F5F5;color:#000}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15;display:flex;align-items:flex-end;justify-content:center}
-.sheet .box{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.sheet .box{background:var(--card);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 .sheet .box .inp{font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.grid img,.grid video{width:100%;aspect-ratio:1;object-fit:cover;background:var(--chip)}
+.grid img,.grid video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--chip);cursor:pointer}
+.tabhd{display:flex;justify-content:center;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:18px;padding:12px 0;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.tabhd .ico{width:18px;height:18px}
+.prow{display:flex;align-items:center;gap:20px;padding:4px 0 0}
+.pstats{display:flex;flex:1;justify-content:space-around;text-align:center}
+.pstats b{display:block;font-size:17px;font-weight:700}
+.pstats span{font-size:13px;color:var(--ink)}
+.phead{padding:16px 2px 4px}
+.pname{font-weight:700;font-size:15px;margin-top:12px}
+.pbio{margin:4px 0 0;white-space:pre-wrap;word-wrap:break-word;font-size:14px}
+.pbtns{display:flex;gap:6px;margin-top:14px}
+.pbtns .btn{flex:1;text-align:center;padding:8px 10px}
+.sech{font-size:15px;font-weight:700;padding:18px 14px 8px}
+.list{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 14px}
+.li{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 14px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink);font-size:15px}
+.li:last-child{border-bottom:0}
+.li .lab{flex:1;min-width:0}
+.li .lab .sub,.li .sub{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .val{color:var(--mut);font-size:14px}
+.li .chev{width:18px;height:18px;color:var(--mut)}
+.li>.ico:first-child{width:22px;height:22px}
+.li .av{width:44px;height:44px;font-size:17px}
+.sw{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.sw.on{background:var(--brand)}
+.sw.on::after{left:21px}
+.nrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;background:none;border:0;text-align:left;color:var(--ink)}
+.nrow .txt{flex:1;font-size:14px;line-height:1.35;min-width:0}
+.nrow .av{width:44px;height:44px;font-size:17px}
+.nthumb{width:44px;height:44px;object-fit:cover;border-radius:4px;flex:none;background:var(--chip)}
 .msgs{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
-.bub{max-width:78%;padding:8px 12px;border-radius:14px;background:var(--chip);align-self:flex-start;word-wrap:break-word;white-space:pre-wrap}
+.bub{max-width:76%;padding:8px 14px;border-radius:20px;background:var(--chip);align-self:flex-start;word-wrap:break-word;white-space:pre-wrap;font-size:14px}
 .bub.me{background:var(--brand);color:var(--brand-ink);align-self:flex-end}
 .bub small{display:block;opacity:.75;font-size:11px}
 .err{color:var(--bad);font-size:14px;margin:6px 0}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--mut);margin-left:6px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--mut);margin-left:6px;white-space:nowrap}
 .ratio{display:flex;gap:8px}
 .ratio .btn{flex:1}
 video{width:100%;border-radius:12px;background:#000;max-height:70vh}
@@ -74,6 +131,13 @@ video{width:100%;border-radius:12px;background:#000;max-height:70vh}
 .center{text-align:center}
 .logo-img{display:block;border-radius:50%;flex:none;object-fit:cover}
 .soon li{margin:6px 0}
+.list .nrow{border-bottom:1px solid var(--line)}
+.list .nrow:last-child{border-bottom:0}
+.li:active,.nrow:active,.story:active,.ib:active{opacity:.6}
+.post .acts .ib{padding:4px}
+.post .likes{padding-top:8px}
+.sech{text-transform:none}
+
 </style>
 </head>
 <body>
@@ -1361,6 +1425,29 @@ const KEY='hamsafar-prefs-v1';
 const SHARED={users:'map',posts:'list',stories:'list',reels:'list',groups:'list',chats:'list',notifs:'list'};
 const SCOPED={chats:1,notifs:1};
 const colName=k=>'hs_'+k;
+const P={
+home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+reels:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9l5 3-5 3z"/>',
+plus:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+send:'<path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+share:'<path d="M4 12v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8"/><path d="M16 6l-4-4-4 4M12 2v13"/>',
+back:'<path d="M15 18l-6-6 6-6"/>',
+chev:'<path d="M9 18l6-6-6-6"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M10.85 12.15L19 4M18 5l2 2M15 8l2 2"/>',
+moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+users:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M16 4.1a4 4 0 0 1 0 7.8M22 21c0-3.2-2-5.8-5-6.7"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+};
+const ico=(n,fill,cls)=>`<svg class="ico${fill?' f':''}${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${P[n]||''}</svg>`;
 const LOGO='<img class="logo-img" src="icons/mark.png" width="28" height="28" alt="" aria-hidden="true">';
 const LOGO_BIG='<img class="logo-img" src="icons/mark.png" width="72" height="72" alt="Ummah logo" style="margin:0 auto">';
 
@@ -1563,46 +1650,52 @@ function setupView(){
    <button class="btn" type="submit" style="width:100%">Continue</button></form></div></div>`;
 }
 function nav(){
-  const t=[['home','Home'],['reels','Reels'],['new','Create'],['chats','Chats'],['me','Me']];
-  return `<nav class="bottom" aria-label="Main">${t.map(([k,l])=>{ const on=UI.tab===k&&!UI.sub; return `<button data-a="tab" data-t="${k}" class="${on?'on':''}" ${on?'aria-current="page"':''}>${l}</button>`; }).join('')}</nav>`;
+  const t=[['home','home','Home'],['reels','reels','Reels'],['new','plus','Create'],['chats','send','Chats']];
+  const btn=(k,ic,l)=>{ const on=UI.tab===k&&!UI.sub; return `<button data-a="tab" data-t="${k}" class="${on?'on':''}" aria-label="${l}" ${on?'aria-current="page"':''}>${ico(ic,on&&ic==='home')}</button>`; };
+  const onMe=UI.tab==='me'&&!UI.sub;
+  return `<nav class="bottom" aria-label="Main">${t.map(x=>btn(x[0],x[1],x[2])).join('')}<button data-a="tab" data-t="me" class="${onMe?'on':''}" aria-label="Profile" ${onMe?'aria-current="page"':''}>${avatar(me(),'nav-av')}</button></nav>`;
 }
 function postCard(p){
   const liked=(p.likes||[]).includes(me());
+  const n=(p.likes||[]).length;
   const cm=p.com||[];
   const k='posts';
   return `<article class="card post">
-   <div class="hd">${avatar(p.by)}<div style="flex:1"><button class="linkish" data-a="sub" data-to="user:${esc(p.by)}">${esc(nameOf(p.by))}</button><div class="mut" style="font-size:13px">@${esc(p.by)} · ${ago(p.at)}</div></div>
+   <div class="hd">${avatar(p.by)}<div style="flex:1;min-width:0"><button class="linkish" data-a="sub" data-to="user:${esc(p.by)}">${esc(nameOf(p.by))}</button><div class="mut" style="font-size:12px">@${esc(p.by)} · ${ago(p.at)}</div></div>
    ${p.by===me()?`<button class="btn bad sm" data-a="del" data-k="${k}" data-id="${esc(p.id)}">Delete</button>`:''}</div>
    <img src="${p.img}" alt="Photo by ${esc(p.by)}" loading="lazy">
-   ${p.cap?`<div class="bd">${esc(p.cap)}</div>`:''}
    <div class="acts">
-    <button class="btn ghost sm" data-a="like" data-k="${k}" data-id="${esc(p.id)}">${liked?'Unlike':'Like'} (${(p.likes||[]).length})</button>
-    <button class="btn ghost sm" data-a="share" data-url="${esc(SITE+'#p/'+p.id)}" data-text="Look at this photo on Ummah">Share</button>
+    <button class="ib${liked?' liked':''}" data-a="like" data-k="${k}" data-id="${esc(p.id)}" aria-label="${liked?'Unlike':'Like'}" aria-pressed="${liked}">${ico('heart',liked)}</button>
+    <button class="ib" data-a="share" data-url="${esc(SITE+'#p/'+p.id)}" data-text="Look at this photo on Ummah" aria-label="Share">${ico('share')}</button>
    </div>
+   <div class="likes">${n} ${n===1?'like':'likes'}</div>
+   ${p.cap?`<div class="bd"><b>${esc(nameOf(p.by))}</b> ${esc(p.cap)}</div>`:''}
    ${cm.slice(-30).map(c=>`<div class="cm"><b>${esc(nameOf(c.by))}</b> ${esc(c.t)}</div>`).join('')}
-   <form data-s="comment" data-k="${k}" data-id="${esc(p.id)}">
-    <input class="inp" name="t" maxlength="300" placeholder="Write a comment" aria-label="Write a comment" required>
-    <button class="btn sm" type="submit">Send</button>
+   <form class="cform" data-s="comment" data-k="${k}" data-id="${esc(p.id)}">
+    <input class="inp" name="t" maxlength="300" placeholder="Add a comment..." aria-label="Write a comment" required>
+    <button class="btn" type="submit">Send</button>
    </form>
   </article>`;
 }
 function reelCard(r){
   const liked=(r.likes||[]).includes(me());
+  const n=(r.likes||[]).length;
   const cm=r.com||[];
   const k='reels';
-  return `<article class="card post" style="padding:0">
-   <div class="hd">${avatar(r.by)}<div style="flex:1"><button class="linkish" data-a="sub" data-to="user:${esc(r.by)}">${esc(nameOf(r.by))}</button><div class="mut" style="font-size:13px">@${esc(r.by)} · ${ago(r.at)}</div></div>
+  return `<article class="card post">
+   <div class="hd">${avatar(r.by)}<div style="flex:1;min-width:0"><button class="linkish" data-a="sub" data-to="user:${esc(r.by)}">${esc(nameOf(r.by))}</button><div class="mut" style="font-size:12px">@${esc(r.by)} · ${ago(r.at)}</div></div>
    ${r.by===me()?`<button class="btn bad sm" data-a="del" data-k="${k}" data-id="${esc(r.id)}">Delete</button>`:''}</div>
    <video src="${r.vid}" controls playsinline preload="metadata"></video>
-   ${r.cap?`<div class="bd">${esc(r.cap)}</div>`:''}
    <div class="acts">
-    <button class="btn ghost sm" data-a="like" data-k="${k}" data-id="${esc(r.id)}">${liked?'Unlike':'Like'} (${(r.likes||[]).length})</button>
-    <button class="btn ghost sm" data-a="share" data-url="${esc(SITE+'#p/'+r.id)}" data-text="Watch this reel on Ummah">Share</button>
+    <button class="ib${liked?' liked':''}" data-a="like" data-k="${k}" data-id="${esc(r.id)}" aria-label="${liked?'Unlike':'Like'}" aria-pressed="${liked}">${ico('heart',liked)}</button>
+    <button class="ib" data-a="share" data-url="${esc(SITE+'#p/'+r.id)}" data-text="Watch this reel on Ummah" aria-label="Share">${ico('share')}</button>
    </div>
+   <div class="likes">${n} ${n===1?'like':'likes'}</div>
+   ${r.cap?`<div class="bd"><b>${esc(nameOf(r.by))}</b> ${esc(r.cap)}</div>`:''}
    ${cm.slice(-30).map(c=>`<div class="cm"><b>${esc(nameOf(c.by))}</b> ${esc(c.t)}</div>`).join('')}
-   <form data-s="comment" data-k="${k}" data-id="${esc(r.id)}" style="display:flex;gap:6px;padding:8px 14px 12px">
-    <input class="inp" name="t" maxlength="300" placeholder="Write a comment" aria-label="Write a comment" required style="margin:0">
-    <button class="btn sm" type="submit">Send</button>
+   <form class="cform" data-s="comment" data-k="${k}" data-id="${esc(r.id)}">
+    <input class="inp" name="t" maxlength="300" placeholder="Add a comment..." aria-label="Write a comment" required>
+    <button class="btn" type="submit">Send</button>
    </form>
   </article>`;
 }
@@ -1612,15 +1705,15 @@ function homeView(){
   const seen=new Set(); const latest=[];
   st.forEach(s=>{ if(!seen.has(s.by)){ seen.add(s.by); latest.push(s); } });
   const strip=`<div class="stories">
-    <button class="story" data-a="compose" data-k="story"><span class="ring"><span class="av" style="background:var(--card)">+</span></span>Your story</button>
-    ${latest.map(s=>`<button class="story" data-a="sub" data-to="story:${esc(s.id)}"><span class="ring">${avatar(s.by)}</span>${esc(s.by)}</button>`).join('')}
+    <button class="story" data-a="compose" data-k="story"><span class="ring add">${avatar(me())}<span class="plusb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="nm">Your story</span></button>
+    ${latest.map(s=>`<button class="story" data-a="sub" data-to="story:${esc(s.id)}"><span class="ring">${avatar(s.by)}</span><span class="nm">${esc(s.by)}</span></button>`).join('')}
    </div>`;
   const feed=DB.posts.slice(0,200).map(postCard).join('');
-  return `<div class="wrap">${strip}${feed||'<div class="card center"><p>No posts yet. Tap the Create tab to share the first photo.</p></div>'}</div>`;
+  return `<div class="flush">${strip}${feed||'<div class="card center"><p>No posts yet. Tap the Create tab to share the first photo.</p></div>'}</div>`;
 }
 function reelsView(){
-  return `<div class="wrap"><div class="row" style="justify-content:space-between"><h2>Reels</h2><button class="btn sm" data-a="compose" data-k="reel">Add reel</button></div>
-   <p class="mut">Short clips, about 10 seconds or less (under about 500 KB).</p>
+  return `<div class="flush"><div class="pad" style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:4px"><h2 style="margin:0">Reels</h2><button class="btn sm" data-a="compose" data-k="reel">Add reel</button></div>
+   <p class="mut pad" style="margin:0 0 6px">Short clips, about 10 seconds or less (under about 500 KB).</p>
    ${DB.reels.slice(0,100).map(reelCard).join('')||'<div class="card center"><p>No reels yet.</p></div>'}</div>`;
 }
 function composeView(){
@@ -1647,69 +1740,77 @@ function composeView(){
 }
 function newView(){
   if(UI.compose) return composeView();
-  return `<div class="wrap"><h2>Create</h2><div class="card"><div class="row" style="flex-direction:column;align-items:stretch">
-   <button class="btn" data-a="compose" data-k="post">Photo post</button>
-   <button class="btn ghost" data-a="compose" data-k="story">Story (lasts 24 hours)</button>
-   <button class="btn ghost" data-a="compose" data-k="reel">Short reel</button>
-   <button class="btn ghost" data-a="compose" data-k="group">New group</button>
-  </div></div>
-  <p class="mut">Posts, stories and reels are public to Ummah members. Chats are private between the people in them.</p></div>`;
+  const row=(k,ic,t,s)=>`<button class="li" data-a="compose" data-k="${k}">${ico(ic)}<span class="lab">${t}<span class="sub">${s}</span></span>${ico('chev',false,'chev')}</button>`;
+  return `<div class="flush"><div class="sech">Create</div>
+   <div class="list">
+    ${row('post','image','Photo post','Share a photo with Ummah members')}
+    ${row('story','plus','Story (lasts 24 hours)','Visible to members for one day')}
+    ${row('reel','reels','Short reel','A clip of about 10 seconds')}
+    ${row('group','users','New group','Chat with several members')}
+   </div>
+   <p class="mut pad" style="margin:12px 14px">Posts, stories and reels are public to Ummah members. Chats are private between the people in them.</p></div>`;
 }
 function chatsView(){
   const chats=DB.chats;
-  return `<div class="wrap">
+  return `<div class="flush">
    <div class="card"><h3>Start a chat</h3><form data-s="newchat" class="row" style="flex-wrap:nowrap">
     <input class="inp" style="flex:1;margin:0" name="un" autocapitalize="off" maxlength="20" placeholder="Username" required>
     <button class="btn sm" type="submit">Chat</button></form></div>
-   <h2>Chats</h2>
-   ${chats.map(c=>{ const other=(c.mem||[]).find(x=>x!==me())||''; const last=(c.msgs||[]).slice(-1)[0];
-     return `<button class="card row" style="width:100%;text-align:left;cursor:pointer" data-a="sub" data-to="chat:${esc(c.id)}">${avatar(other)}<span style="flex:1"><b>${esc(nameOf(other))}</b><br><span class="mut">${esc(last?String(last.t).slice(0,60):'No messages yet')}</span></span></button>`; }).join('')||'<p class="mut">No chats yet. Start one above.</p>'}
-   <h2>Groups</h2>
-   <div class="row" style="margin-bottom:10px"><button class="btn sm" data-a="compose" data-k="group">New group</button></div>
-   ${DB.groups.map(g=>`<button class="card" style="width:100%;text-align:left;display:block;cursor:pointer" data-a="sub" data-to="group:${esc(g.id)}"><b>${esc(g.name)}</b><br><span class="mut">${(g.mem||[]).length} members · ${ago(g.at)}</span></button>`).join('')||'<p class="mut">No groups yet.</p>'}
+   <div class="sech">Chats</div>
+   <div class="list">${chats.map(c=>{ const other=(c.mem||[]).find(x=>x!==me())||''; const last=(c.msgs||[]).slice(-1)[0];
+     return `<button class="li" data-a="sub" data-to="chat:${esc(c.id)}">${avatar(other)}<span class="lab"><b style="font-weight:600">${esc(nameOf(other))}</b><span class="sub">${esc(last?String(last.t).slice(0,60):'No messages yet')}</span></span></button>`; }).join('')||'<p class="mut pad" style="margin:14px">No chats yet. Start one above.</p>'}</div>
+   <div class="sech">Groups</div>
+   <div class="pad" style="margin-bottom:8px"><button class="btn sm" data-a="compose" data-k="group">New group</button></div>
+   <div class="list">${DB.groups.map(g=>`<button class="li" data-a="sub" data-to="group:${esc(g.id)}">${ico('users')}<span class="lab"><b style="font-weight:600">${esc(g.name)}</b><span class="sub">${(g.mem||[]).length} members · ${ago(g.at)}</span></span></button>`).join('')||'<p class="mut pad" style="margin:14px">No groups yet.</p>'}</div>
   </div>`;
 }
 function meView(){
-  const p=DB.users[me()]||{};
   const link=SITE+'#u/'+me();
   const mine=DB.posts.filter(x=>x.by===me()).length;
-  return `<div class="wrap">
-   <div class="card center">${avatar(me(),'big')}<h2 style="margin:8px 0 0">${esc(p.name||me())}</h2><div class="mut">@${esc(me())}</div>
-    ${p.loc?`<div class="mut">${esc(p.loc)}</div>`:''}${p.bio?`<p>${esc(p.bio)}</p>`:''}
-    <div class="row" style="justify-content:center"><button class="btn sm" data-a="sub" data-to="edit">Edit profile</button>
-    <button class="btn ghost sm" data-a="share" data-url="${esc(link)}" data-text="Connect with me on Ummah">Share profile</button></div></div>
-   <div class="card center"><h3>My QR code</h3><p class="mut">Others can scan it to open your profile.</p>${qrSVG(link)}</div>
-   <div class="card row" style="justify-content:space-between"><span>Find someone</span><button class="btn ghost sm" data-a="sub" data-to="scan">Scan or type</button></div>
-   <div class="card"><h3>Settings</h3>
-    <div class="row" style="justify-content:space-between"><span>Dark mode</span><button class="btn ghost sm" data-a="theme">${PREF.theme==='dark'?'On':'Off'}</button></div>
-    <div class="row" style="justify-content:space-between;margin-top:10px"><span>PIN lock ${PREF.pin?'(on)':'(off)'}</span><button class="btn ghost sm" data-a="sub" data-to="pin">${PREF.pin?'Change or remove':'Set up'}</button></div>
-    <div class="row" style="justify-content:space-between;margin-top:10px"><span>Change password</span><button class="btn ghost sm" data-a="sub" data-to="pwd">Change</button></div>
-    <div class="row" style="justify-content:space-between;margin-top:10px"><span>My posts</span><span class="mut">${mine}</span></div>
+  const dark=PREF.theme==='dark';
+  return `<div class="flush">
+   ${profileHead(me(),true)}
+   <div class="list">
+    <button class="li" data-a="sub" data-to="scan">${ico('search')}<span class="lab">Find someone<span class="sub">Scan a QR code or type a username</span></span>${ico('chev',false,'chev')}</button>
    </div>
-   <div class="card soon"><h3>Coming soon</h3><ul class="mut" style="padding-left:18px;margin:0">
-    <li>AI tools <span class="tag">Coming soon</span></li>
-    <li>Push notifications <span class="tag">Coming soon</span></li>
-    <li>Sign in with Google <span class="tag">Coming soon</span></li></ul></div>
-   <div class="row" style="justify-content:center">${PREF.pin?'<button class="btn ghost" data-a="lock">Lock now</button>':''}<button class="btn bad" data-a="logout">Log out</button></div>
+   <div class="card center"><h3>My QR code</h3><p class="mut">Others can scan it to open your profile.</p>${qrSVG(link)}</div>
+   <div class="sech">Settings</div>
+   <div class="list">
+    <button class="li" data-a="theme" aria-pressed="${dark}">${ico('moon')}<span class="lab">Dark mode</span><span class="sw ${dark?'on':''}"></span></button>
+    <button class="li" data-a="sub" data-to="pin">${ico('lock')}<span class="lab">PIN lock<span class="sub">${PREF.pin?'On. Change or remove it':'Off. Set up a PIN'}</span></span>${ico('chev',false,'chev')}</button>
+    <button class="li" data-a="sub" data-to="pwd">${ico('key')}<span class="lab">Change password</span>${ico('chev',false,'chev')}</button>
+    <div class="li">${ico('grid')}<span class="lab">My posts</span><span class="val">${mine}</span></div>
+   </div>
+   <div class="sech">Coming soon</div>
+   <div class="list soon">
+    <div class="li">${ico('info')}<span class="lab">AI tools <span class="tag">Coming soon</span></span></div>
+    <div class="li">${ico('bell')}<span class="lab">Push notifications <span class="tag">Coming soon</span></span></div>
+    <div class="li">${ico('globe')}<span class="lab">Sign in with Google <span class="tag">Coming soon</span></span></div>
+   </div>
+   <div class="pad" style="display:flex;gap:8px;justify-content:center;margin:18px 0 8px">${PREF.pin?'<button class="btn ghost" data-a="lock">Lock now</button>':''}<button class="btn bad" data-a="logout">Log out</button></div>
+  </div>`;
+}
+function profileHead(u,isMe){
+  const p=DB.users[u]||{};
+  const posts=DB.posts.filter(x=>x.by===u).length;
+  const reels=DB.reels.filter(x=>x.by===u).length;
+  return `<div class="phead pad">
+   <div class="prow">${avatar(u,'big')}<div class="pstats"><div><b>${posts}</b><span>Posts</span></div><div><b>${reels}</b><span>Reels</span></div></div></div>
+   <div class="pname">${esc(p.name||u)}</div>
+   <div class="mut">@${esc(u)}</div>
+   ${p.loc?`<div class="mut">${esc(p.loc)}</div>`:''}
+   ${p.bio?`<p class="pbio">${esc(p.bio)}</p>`:''}
+   ${!p.name&&!isMe?'<p class="mut">This person has not set up a profile yet.</p>':''}
+   <div class="pbtns">${isMe?'<button class="btn ghost" data-a="sub" data-to="edit">Edit profile</button>':`<button class="btn" data-a="openchat" data-u="${esc(u)}">Message</button>`}<button class="btn ghost" data-a="share" data-url="${esc(SITE+'#u/'+u)}" data-text="${isMe?'Connect with me on Ummah':'Say hi to @'+esc(u)+' on Ummah'}">Share profile</button></div>
   </div>`;
 }
 function userSub(u){
-  const p=DB.users[u]; const mine=u===me();
   const posts=DB.posts.filter(x=>x.by===u);
   const reels=DB.reels.filter(x=>x.by===u);
-  const link=SITE+'#u/'+u;
-  return `<div class="wrap">
-   <div class="card center">${avatar(u,'big')}<h2 style="margin:8px 0 0">${esc(nameOf(u))}</h2><div class="mut">@${esc(u)}</div>
-    ${p&&p.loc?`<div class="mut">${esc(p.loc)}</div>`:''}${p&&p.bio?`<p>${esc(p.bio)}</p>`:''}
-    ${!p?'<p class="mut">This person has not set up a profile yet.</p>':''}
-    <div class="row" style="justify-content:center">
-     ${mine?'<button class="btn sm" data-a="sub" data-to="edit">Edit profile</button>':`<button class="btn sm" data-a="openchat" data-u="${esc(u)}">Message</button>`}
-     <button class="btn ghost sm" data-a="share" data-url="${esc(link)}" data-text="Say hi to @${esc(u)} on Ummah">Share profile</button>
-    </div></div>
-   <h3>Photos</h3>
-   <div class="grid">${posts.map(p=>`<img src="${p.img}" alt="" loading="lazy" data-a="sub" data-to="post:${esc(p.id)}">`).join('')||''}</div>
-   ${posts.length?'':'<p class="mut center">No photos yet.</p>'}
-   ${reels.length?`<h3>Reels</h3><div class="mut">${reels.length} reel(s). Open the Reels tab to watch.</div>`:''}
+  return `<div class="flush">${profileHead(u,u===me())}
+   <div class="tabhd">${ico('grid')}Posts</div>
+   ${posts.length?`<div class="grid">${posts.map(p=>`<img src="${p.img}" alt="" loading="lazy" data-a="sub" data-to="post:${esc(p.id)}">`).join('')}</div>`:'<p class="mut center" style="padding:20px 14px">No photos yet.</p>'}
+   ${reels.length?`<p class="mut center" style="padding:0 14px 14px">${reels.length} reel(s). Open the Reels tab to watch.</p>`:''}
   </div>`;
 }
 function chatSub(id){
@@ -1738,7 +1839,7 @@ function groupSub(id){
 function postSub(id){
   const x=DB.posts.find(p=>p.id===id)||DB.reels.find(r=>r.id===id);
   if(!x) return notFound('This post is not loaded yet, or it was removed.');
-  return `<div class="wrap">${x.vid?reelCard(x):postCard(x)}</div>`;
+  return `<div class="flush">${x.vid?reelCard(x):postCard(x)}</div>`;
 }
 function storySub(id){
   const s=DB.stories.find(x=>x.id===id); if(!s) return notFound('This story is not loaded yet, or it was removed.');
@@ -1749,7 +1850,7 @@ function storySub(id){
 }
 function activitySub(){
   const items=DB.notifs.filter(n=>n.to===me()).slice(0,100);
-  return `<div class="wrap">${items.map(n=>`<button class="card" style="width:100%;text-align:left;display:block;cursor:pointer" data-a="sub" data-to="post:${esc(n.ref)}"><b>@${esc(n.from)}</b> ${n.k==='like'?'liked':'commented on'} your ${n.kind==='reels'?'reel':'post'} <span class="mut">${ago(n.at)}</span></button>`).join('')||'<p class="mut center">No activity yet.</p>'}</div>`;
+  return `<div class="flush">${items.length?`<div class="list">${items.map(n=>`<button class="nrow" data-a="sub" data-to="post:${esc(n.ref)}">${avatar(n.from)}<span class="txt"><b style="font-weight:600">@${esc(n.from)}</b> ${n.k==='like'?'liked':'commented on'} your ${n.kind==='reels'?'reel':'post'}<br><span class="mut">${ago(n.at)}</span></span></button>`).join('')}</div>`:'<p class="mut center" style="padding:24px 14px">No activity yet.</p>'}</div>`;
 }
 function editSub(){
   const p=DB.users[me()]||{};
@@ -1834,8 +1935,8 @@ function shell(){
   if(!FB.loaded.users) return loadingView();
   if(!DB.users[me()]) return setupView();
   const head=UI.sub
-    ? `<header class="top"><button class="btn ghost sm" data-a="back">Back</button><div class="brand" style="font-size:16px">${esc(subTitle(UI.sub))}</div></header>`
-    : `<header class="top"><div class="brand">${LOGO}<span>Ummah</span></div><div style="flex:1"></div><button class="btn ghost sm" data-a="sub" data-to="activity">Activity</button></header>`;
+    ? `<header class="top"><button class="ib" data-a="back" aria-label="Back">${ico('back')}</button><div class="ttl">${esc(subTitle(UI.sub))}</div><span class="ib-sp"></span></header>`
+    : `<header class="top"><div class="brand">${LOGO}<span>Ummah</span></div><div class="grow"></div><button class="ib" data-a="sub" data-to="activity" aria-label="Activity">${ico('bell')}</button></header>`;
   const body=UI.sub?subView(UI.sub):tabView();
   return head+`<main>${FB.lerr?`<div class="wrap"><p class="err">${esc(FB.lerr)}</p></div>`:''}${body}</main>${nav()}`;
 }
