@@ -1,0 +1,200 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Accounts made through Noor (username@noorapp.net) or Hamsafar (username@hamsafar.app) count as signed in.
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.matches('.+@(noorapp\\.net|hamsafar\\.app)');
+    }
+    // Only Hamsafar accounts (username@hamsafar.app) can touch Hamsafar data.
+    function hsSigned() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.matches('.+@hamsafar\\.app');
+    }
+    // The username is the part of the email before the @.
+    function me() {
+      return request.auth.token.email.split('@')[0];
+    }
+    // Every saved item has exactly the fields o (owner), m (people involved) and j (the item as JSON text).
+    function validItem() {
+      return request.resource.data.keys().hasOnly(['o', 'm', 'j'])
+        && request.resource.data.o is string
+        && request.resource.data.m is list
+        && request.resource.data.m.size() <= 50
+        && request.resource.data.j is string
+        && request.resource.data.j.size() <= 900000;
+    }
+    // Public items: anyone signed in can read and react (likes, comments, replies).
+    function publicRead() {
+      return signedIn();
+    }
+    function publicCreate() {
+      return signedIn() && request.resource.data.o == me() && validItem();
+    }
+    function publicUpdate() {
+      return signedIn() && validItem();
+    }
+    function publicDelete() {
+      return signedIn() && resource.data.o == me();
+    }
+    // Private items: only the people named in m (and the owner) can read or change them.
+    function privateRead() {
+      return signedIn() && (me() in resource.data.m || me() == resource.data.o);
+    }
+    function privateCreate() {
+      return signedIn() && request.resource.data.o == me() && validItem();
+    }
+    function privateUpdate() {
+      return signedIn()
+        && (me() in resource.data.m || me() == resource.data.o)
+        && (me() in request.resource.data.m || me() == request.resource.data.o)
+        && validItem();
+    }
+    function privateDelete() {
+      return signedIn() && (me() in resource.data.m || me() == resource.data.o);
+    }
+
+    // Profiles: anyone signed in can read; only you can create or change your own profile.
+    match /users/{username} {
+      allow read: if signedIn();
+      allow create: if signedIn() && me() == username && request.resource.data.o == me() && validItem();
+      allow update: if signedIn() && me() == username && resource.data.o == me() && request.resource.data.o == me() && validItem();
+      allow delete: if signedIn() && resource.data.o == me();
+    }
+
+    // Short notes shown to followers: only the owner writes.
+    match /notes/{username} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && me() == username && request.resource.data.o == me() && validItem();
+      allow delete: if signedIn() && resource.data.o == me();
+    }
+
+    match /posts/{itemId} {
+      allow read: if publicRead();
+      allow create: if publicCreate();
+      allow update: if publicUpdate();
+      allow delete: if publicDelete();
+    }
+
+    match /stories/{itemId} {
+      allow read: if publicRead();
+      allow create: if publicCreate();
+      allow update: if publicUpdate();
+      allow delete: if publicDelete();
+    }
+
+    match /reels/{itemId} {
+      allow read: if publicRead();
+      allow create: if publicCreate();
+      allow update: if publicUpdate();
+      allow delete: if publicDelete();
+    }
+
+    match /channels/{itemId} {
+      allow read: if publicRead();
+      allow create: if publicCreate();
+      allow update: if publicUpdate();
+      allow delete: if publicDelete();
+    }
+
+    match /chats/{itemId} {
+      allow read: if privateRead();
+      allow create: if privateCreate();
+      allow update: if privateUpdate();
+      allow delete: if privateDelete();
+    }
+
+    match /notifs/{itemId} {
+      allow read: if privateRead();
+      allow create: if privateCreate();
+      allow update: if privateUpdate();
+      allow delete: if privateDelete();
+    }
+
+    match /reports/{itemId} {
+      allow read: if privateRead();
+      allow create: if privateCreate();
+      allow update: if privateUpdate();
+      allow delete: if privateDelete();
+    }
+
+    match /appeals/{itemId} {
+      allow read: if privateRead();
+      allow create: if privateCreate();
+      allow update: if privateUpdate();
+      allow delete: if privateDelete();
+    }
+
+    match /notices/{itemId} {
+      allow read: if privateRead();
+      allow create: if privateCreate();
+      allow update: if privateUpdate();
+      allow delete: if privateDelete();
+    }
+
+    // ---- Hamsafar (hs_ collections): only @hamsafar.app accounts can read or write ----
+
+    // Profiles: any Hamsafar member can read; only you can write your own profile.
+    match /hs_users/{username} {
+      allow read: if hsSigned();
+      allow create: if hsSigned() && me() == username && request.resource.data.o == me() && validItem();
+      allow update: if hsSigned() && me() == username && resource.data.o == me() && request.resource.data.o == me() && validItem();
+      allow delete: if hsSigned() && resource.data.o == me();
+    }
+
+    // Public Hamsafar items: any Hamsafar member can read and react (like, comment).
+    match /hs_posts/{itemId} {
+      allow read: if hsSigned();
+      allow create: if hsSigned() && request.resource.data.o == me() && validItem();
+      allow update: if hsSigned() && validItem();
+      allow delete: if hsSigned() && resource.data.o == me();
+    }
+
+    match /hs_stories/{itemId} {
+      allow read: if hsSigned();
+      allow create: if hsSigned() && request.resource.data.o == me() && validItem();
+      allow update: if hsSigned() && validItem();
+      allow delete: if hsSigned() && resource.data.o == me();
+    }
+
+    match /hs_reels/{itemId} {
+      allow read: if hsSigned();
+      allow create: if hsSigned() && request.resource.data.o == me() && validItem();
+      allow update: if hsSigned() && validItem();
+      allow delete: if hsSigned() && resource.data.o == me();
+    }
+
+    match /hs_groups/{itemId} {
+      allow read: if hsSigned();
+      allow create: if hsSigned() && request.resource.data.o == me() && validItem();
+      allow update: if hsSigned() && validItem();
+      allow delete: if hsSigned() && resource.data.o == me();
+    }
+
+    // Private Hamsafar items: only the people named in m (and the owner).
+    match /hs_chats/{itemId} {
+      allow read: if hsSigned() && (me() in resource.data.m || me() == resource.data.o);
+      allow create: if hsSigned() && request.resource.data.o == me() && me() in request.resource.data.m && validItem();
+      allow update: if hsSigned()
+        && (me() in resource.data.m || me() == resource.data.o)
+        && (me() in request.resource.data.m || me() == request.resource.data.o)
+        && validItem();
+      allow delete: if hsSigned() && (me() in resource.data.m || me() == resource.data.o);
+    }
+
+    match /hs_notifs/{itemId} {
+      allow read: if hsSigned() && (me() in resource.data.m || me() == resource.data.o);
+      allow create: if hsSigned() && request.resource.data.o == me() && validItem();
+      allow update: if hsSigned()
+        && (me() in resource.data.m || me() == resource.data.o)
+        && (me() in request.resource.data.m || me() == request.resource.data.o)
+        && validItem();
+      allow delete: if hsSigned() && (me() in resource.data.m || me() == resource.data.o);
+    }
+
+    // Anything else is closed.
+  }
+}
