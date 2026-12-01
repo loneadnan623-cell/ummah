@@ -1,6 +1,6 @@
 // Ummah service worker: keeps the app shell available offline.
 // Firebase and Google requests are never cached; they always go to the network.
-const CACHE = 'ummah-v3';
+const CACHE = 'ummah-v4';
 const OLD_PREFIXES = ['ummah-', 'hamsafar-'];
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png', './icons/mark.png'];
 
